@@ -1,0 +1,40 @@
+@PruebaTecnicaAPI_HostAddress = http://localhost:5128
+
+GET {{PruebaTecnicaAPI_HostAddress}}/api/v1/rarities
+
+###
+
+GET {{PruebaTecnicaAPI_HostAddress}}/api/v1/classes
+
+###
+
+POST {{PruebaTecnicaAPI_HostAddress}}/api/v1/classes
+Content-Type: application/json
+
+{
+  "name": "Bardo",
+  "description": "Toca el laúd"
+}
+
+###
+
+GET {{PruebaTecnicaAPI_HostAddress}}/api/v1/weapons?name=&classId=&rarityId=&page=1&pageSize=10
+
+###
+
+GET {{PruebaTecnicaAPI_HostAddress}}/api/v1/weapons/3
+
+###
+
+POST {{PruebaTecnicaAPI_HostAddress}}/api/v1/weapons
+Content-Type: application/json
+
+{
+  "name": "Espada corta",
+  "description": "Ligera y rápida",
+  "price": 50.00,
+  "rarityId": 1,
+  "classes": [1, 2]
+}
+
+###
