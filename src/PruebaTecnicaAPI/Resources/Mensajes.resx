@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ValidacionFallida" xml:space="preserve">
+    <value>La petición no cumple las validaciones</value>
+  </data>
+  <data name="NombreRequerido" xml:space="preserve">
+    <value>El nombre es requerido</value>
+  </data>
+  <data name="NombreMuyLargo" xml:space="preserve">
+    <value>El nombre no puede tener más de {0} caracteres</value>
+  </data>
+  <data name="NombreEnUso" xml:space="preserve">
+    <value>El nombre ya está en uso</value>
+  </data>
+  <data name="DescripcionMuyLarga" xml:space="preserve">
+    <value>La descripción no puede tener más de {0} caracteres</value>
+  </data>
+  <data name="ClaseNoExiste" xml:space="preserve">
+    <value>La clase no existe</value>
+  </data>
+  <data name="ClaseTieneArmas" xml:space="preserve">
+    <value>No se puede eliminar la clase porque tiene armas asignadas</value>
+  </data>
+  <data name="ArmaNoExiste" xml:space="preserve">
+    <value>El arma no existe</value>
+  </data>
+  <data name="PaginaInvalida" xml:space="preserve">
+    <value>La página debe ser 1 o mayor</value>
+  </data>
+  <data name="TamanoPaginaInvalido" xml:space="preserve">
+    <value>El tamaño de página debe estar entre 1 y {0}</value>
+  </data>
+  <data name="PrecioRequerido" xml:space="preserve">
+    <value>El precio es requerido</value>
+  </data>
+  <data name="PrecioMaximoDosDecimales" xml:space="preserve">
+    <value>El precio debe tener máximo 2 decimales</value>
+  </data>
+  <data name="PrecioFueraDeRango" xml:space="preserve">
+    <value>El precio debe estar entre {0} y {1} para la rareza {2}</value>
+  </data>
+  <data name="RarezaRequerida" xml:space="preserve">
+    <value>La rareza es requerida</value>
+  </data>
+  <data name="RarezaNoExiste" xml:space="preserve">
+    <value>La rareza no existe</value>
+  </data>
+  <data name="ClasesRequeridas" xml:space="preserve">
+    <value>El arma debe tener al menos una clase</value>
+  </data>
+  <data name="ClaseIdNoExiste" xml:space="preserve">
+    <value>La clase {0} no existe</value>
+  </data>
+  <data name="ClasesIdsNoExisten" xml:space="preserve">
+    <value>Las clases {0} no existen</value>
+  </data>
+  <data name="ClaseYaNoExiste" xml:space="preserve">
+    <value>Una de las clases ya no existe</value>
+  </data>
+  <data name="MaximoUnaClase" xml:space="preserve">
+    <value>La rareza {0} permite máximo {1} clase</value>
+  </data>
+  <data name="MaximoVariasClases" xml:space="preserve">
+    <value>La rareza {0} permite máximo {1} clases</value>
+  </data>
+  <data name="FormatoInvalido" xml:space="preserve">
+    <value>La petición tiene un formato inválido</value>
+  </data>
+  <data name="ErrorInesperado" xml:space="preserve">
+    <value>Ocurrió un error inesperado</value>
+  </data>
+  <data name="RecursoNoExiste" xml:space="preserve">
+    <value>El recurso no existe</value>
+  </data>
+  <data name="MetodoNoPermitido" xml:space="preserve">
+    <value>Método no permitido</value>
+  </data>
+  <data name="PeticionNoProcesada" xml:space="preserve">
+    <value>No se pudo procesar la petición</value>
+  </data>
+</root>

@@ -13,4 +13,13 @@
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Mensajes.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>PruebaTecnicaAPI.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>Mensajes</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)Mensajes.Designer.cs</StronglyTypedFileName>
+    </EmbeddedResource>
+  </ItemGroup>
+
 </Project>

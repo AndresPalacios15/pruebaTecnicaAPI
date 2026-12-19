@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Diagnostics;
 using PruebaTecnicaAPI.Models;
+using PruebaTecnicaAPI.Resources;
 using PruebaTecnicaAPI.Services;
 
 namespace PruebaTecnicaAPI.Routes;
@@ -12,8 +13,8 @@ public class ManejadorErrores(ILogger<ManejadorErrores> logger) : IExceptionHand
         {
             ValidacionException validacion => (StatusCodes.Status422UnprocessableEntity, validacion.Errores),
             NoEncontradoException noEncontrado => (StatusCodes.Status404NotFound, UnError(noEncontrado.Message)),
-            BadHttpRequestException => (StatusCodes.Status422UnprocessableEntity, UnError("La petición tiene un formato inválido")),
-            _ => (StatusCodes.Status500InternalServerError, UnError("Ocurrió un error inesperado")),
+            BadHttpRequestException => (StatusCodes.Status422UnprocessableEntity, UnError(Mensajes.FormatoInvalido)),
+            _ => (StatusCodes.Status500InternalServerError, UnError(Mensajes.ErrorInesperado)),
         };
 
         if (estado == StatusCodes.Status500InternalServerError)
@@ -29,9 +30,9 @@ public class ManejadorErrores(ILogger<ManejadorErrores> logger) : IExceptionHand
         var respuesta = contexto.HttpContext.Response;
         var mensaje = respuesta.StatusCode switch
         {
-            StatusCodes.Status404NotFound => "El recurso no existe",
-            StatusCodes.Status405MethodNotAllowed => "Método no permitido",
-            _ => "No se pudo procesar la petición",
+            StatusCodes.Status404NotFound => Mensajes.RecursoNoExiste,
+            StatusCodes.Status405MethodNotAllowed => Mensajes.MetodoNoPermitido,
+            _ => Mensajes.PeticionNoProcesada,
         };
 
         return respuesta.WriteAsJsonAsync(new RespuestaError(UnError(mensaje)));

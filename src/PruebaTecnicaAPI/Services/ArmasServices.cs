@@ -3,13 +3,13 @@ using System.Globalization;
 using Microsoft.Data.SqlClient;
 using PruebaTecnicaAPI.Database;
 using PruebaTecnicaAPI.Models;
+using PruebaTecnicaAPI.Resources;
 
 namespace PruebaTecnicaAPI.Services;
 
 public class ArmasServices(ConexionBD conexionBD)
 {
     private const int TamanoMaximoPagina = 100;
-    private const string MensajeNoExiste = "El arma no existe";
 
     private const string SelectArma = """
         SELECT a.Id, a.Nombre, a.Descripcion, a.Precio, r.Id, r.Nombre
@@ -31,9 +31,9 @@ public class ArmasServices(ConexionBD conexionBD)
     {
         var errores = new List<ErrorDetalle>();
         if (pagina < 1)
-            errores.Add(new("page", "La página debe ser 1 o mayor"));
+            errores.Add(new("page", Mensajes.PaginaInvalida));
         if (tamanoPagina is < 1 or > TamanoMaximoPagina)
-            errores.Add(new("pageSize", $"El tamaño de página debe estar entre 1 y {TamanoMaximoPagina}"));
+            errores.Add(new("pageSize", string.Format(Mensajes.TamanoPaginaInvalido, TamanoMaximoPagina)));
         if (errores.Count > 0)
             throw new ValidacionException(errores);
 
@@ -82,7 +82,7 @@ public class ArmasServices(ConexionBD conexionBD)
     public async Task<Arma> ObtenerArmaAsync(int id)
     {
         await using var conexion = await conexionBD.ObtenerConexionAsync();
-        return await BuscarArmaAsync(conexion, null, id) ?? throw new NoEncontradoException(MensajeNoExiste);
+        return await BuscarArmaAsync(conexion, null, id) ?? throw new NoEncontradoException(Mensajes.ArmaNoExiste);
     }
 
     public async Task<Arma> CrearArmaAsync(ArmaRequest datos)
@@ -115,7 +115,7 @@ public class ArmasServices(ConexionBD conexionBD)
         await using var transaccion = (SqlTransaction)await conexion.BeginTransactionAsync();
 
         if (!await ExisteArmaAsync(conexion, transaccion, id))
-            throw new NoEncontradoException(MensajeNoExiste);
+            throw new NoEncontradoException(Mensajes.ArmaNoExiste);
 
         var arma = await ValidarAsync(conexion, transaccion, datos, id);
 
@@ -145,7 +145,7 @@ public class ArmasServices(ConexionBD conexionBD)
         comando.Parameters.Add("@id", SqlDbType.Int).Value = id;
 
         if (await comando.ExecuteNonQueryAsync() == 0)
-            throw new NoEncontradoException(MensajeNoExiste);
+            throw new NoEncontradoException(Mensajes.ArmaNoExiste);
     }
 
     private static async Task<DatosArma> ValidarAsync(SqlConnection conexion, SqlTransaction transaccion, ArmaRequest datos, int? idActual)
@@ -160,33 +160,33 @@ public class ArmasServices(ConexionBD conexionBD)
 
         decimal? precio = null;
         if (datos.Precio is null)
-            errores.Add(new("price", "El precio es requerido"));
+            errores.Add(new("price", Mensajes.PrecioRequerido));
         else if (datos.Precio.Value != decimal.Round(datos.Precio.Value, 2))
-            errores.Add(new("price", "El precio debe tener máximo 2 decimales"));
+            errores.Add(new("price", Mensajes.PrecioMaximoDosDecimales));
         else
             precio = datos.Precio.Value;
 
         Rareza? rareza = null;
         if (datos.RarezaId is null)
-            errores.Add(new("rarityId", "La rareza es requerida"));
+            errores.Add(new("rarityId", Mensajes.RarezaRequerida));
         else if ((rareza = await RarezasServices.BuscarRarezaAsync(conexion, transaccion, datos.RarezaId.Value)) is null)
-            errores.Add(new("rarityId", "La rareza no existe"));
+            errores.Add(new("rarityId", Mensajes.RarezaNoExiste));
 
         if (claseIds.Count == 0)
-            errores.Add(new("classes", "El arma debe tener al menos una clase"));
+            errores.Add(new("classes", Mensajes.ClasesRequeridas));
         else if (await BuscarClasesInexistentesAsync(conexion, transaccion, claseIds) is { Count: > 0 } inexistentes)
             errores.Add(new("classes", inexistentes.Count == 1
-                ? $"La clase {inexistentes[0]} no existe"
-                : $"Las clases {string.Join(", ", inexistentes)} no existen"));
+                ? string.Format(Mensajes.ClaseIdNoExiste, inexistentes[0])
+                : string.Format(Mensajes.ClasesIdsNoExisten, string.Join(", ", inexistentes))));
 
         if (rareza is not null)
         {
             if (precio is not null && (precio < rareza.PrecioMinimo || precio > rareza.PrecioMaximo))
                 errores.Add(new("price",
-                    $"El precio debe estar entre {Formatear(rareza.PrecioMinimo)} y {Formatear(rareza.PrecioMaximo)} para la rareza {rareza.Nombre}"));
+                    string.Format(Mensajes.PrecioFueraDeRango, Formatear(rareza.PrecioMinimo), Formatear(rareza.PrecioMaximo), rareza.Nombre)));
 
             if (rareza.MaxClases is int maximo && claseIds.Count > maximo)
-                errores.Add(new("classes", $"La rareza {rareza.Nombre} permite máximo {maximo} {(maximo == 1 ? "clase" : "clases")}"));
+                errores.Add(new("classes", string.Format(maximo == 1 ? Mensajes.MaximoUnaClase : Mensajes.MaximoVariasClases, rareza.Nombre, maximo)));
         }
 
         if (errores.Count > 0)
@@ -250,7 +250,7 @@ public class ArmasServices(ConexionBD conexionBD)
         }
         catch (SqlException error) when (error.EsReferenciaEnUso())
         {
-            throw new ValidacionException("classes", "Una de las clases ya no existe");
+            throw new ValidacionException("classes", Mensajes.ClaseYaNoExiste);
         }
     }
 

@@ -1,8 +1,9 @@
 using PruebaTecnicaAPI.Models;
+using PruebaTecnicaAPI.Resources;
 
 namespace PruebaTecnicaAPI.Services;
 
-public class ValidacionException(IReadOnlyList<ErrorDetalle> errores) : Exception("La petición no cumple las validaciones")
+public class ValidacionException(IReadOnlyList<ErrorDetalle> errores) : Exception(Mensajes.ValidacionFallida)
 {
     public ValidacionException(string? campo, string mensaje) : this([new ErrorDetalle(campo, mensaje)])
     {

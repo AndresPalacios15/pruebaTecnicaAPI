@@ -2,14 +2,13 @@ using System.Data;
 using Microsoft.Data.SqlClient;
 using PruebaTecnicaAPI.Database;
 using PruebaTecnicaAPI.Models;
+using PruebaTecnicaAPI.Resources;
 
 namespace PruebaTecnicaAPI.Services;
 
 public class ClasesServices(ConexionBD conexionBD)
 {
     private const string SelectClase = "SELECT Id, Nombre, Descripcion FROM dbo.Clase";
-    private const string MensajeNoExiste = "La clase no existe";
-    private const string MensajeTieneArmas = "No se puede eliminar la clase porque tiene armas asignadas";
 
     private sealed record DatosClase(string Nombre, string? Descripcion);
 
@@ -29,7 +28,7 @@ public class ClasesServices(ConexionBD conexionBD)
     public async Task<Clase> ObtenerClaseAsync(int id)
     {
         await using var conexion = await conexionBD.ObtenerConexionAsync();
-        return await BuscarClaseAsync(conexion, id) ?? throw new NoEncontradoException(MensajeNoExiste);
+        return await BuscarClaseAsync(conexion, id) ?? throw new NoEncontradoException(Mensajes.ClaseNoExiste);
     }
 
     public async Task<Clase> CrearClaseAsync(ClaseRequest datos)
@@ -51,7 +50,7 @@ public class ClasesServices(ConexionBD conexionBD)
     {
         await using var conexion = await conexionBD.ObtenerConexionAsync();
         if (await BuscarClaseAsync(conexion, id) is null)
-            throw new NoEncontradoException(MensajeNoExiste);
+            throw new NoEncontradoException(Mensajes.ClaseNoExiste);
 
         var clase = await ValidarAsync(conexion, datos, id);
 
@@ -64,7 +63,7 @@ public class ClasesServices(ConexionBD conexionBD)
         AgregarParametros(comando, clase);
         comando.Parameters.Add("@id", SqlDbType.Int).Value = id;
 
-        return await GuardarYLeerAsync(comando) ?? throw new NoEncontradoException(MensajeNoExiste);
+        return await GuardarYLeerAsync(comando) ?? throw new NoEncontradoException(Mensajes.ClaseNoExiste);
     }
 
     public async Task EliminarClaseAsync(int id)
@@ -86,9 +85,9 @@ public class ClasesServices(ConexionBD conexionBD)
             await lector.ReadAsync();
 
             if (lector.GetInt32(0) == 0)
-                throw new NoEncontradoException(MensajeNoExiste);
+                throw new NoEncontradoException(Mensajes.ClaseNoExiste);
             if (lector.GetInt32(1) > 0)
-                throw new ValidacionException(null, MensajeTieneArmas);
+                throw new ValidacionException(null, Mensajes.ClaseTieneArmas);
         }
 
         await using var comando = conexion.CrearComando("""
@@ -107,7 +106,7 @@ public class ClasesServices(ConexionBD conexionBD)
         }
         catch (SqlException error) when (error.EsReferenciaEnUso())
         {
-            throw new ValidacionException(null, MensajeTieneArmas);
+            throw new ValidacionException(null, Mensajes.ClaseTieneArmas);
         }
 
         await transaccion.CommitAsync();
