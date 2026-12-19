@@ -6,9 +6,13 @@ public static class RarezasRoutes
 {
     public static void MapRarezasRoutes(this IEndpointRouteBuilder app)
     {
-        var rutas = app.MapGroup("/api/v1/rarities");
+        var rutas = app.MapGroup("/api/v1/rarities")
+            .WithTags("Rarezas")
+            .ConErrores(StatusCodes.Status500InternalServerError);
 
         rutas.MapGet("", async (RarezasServices servicio) =>
-            Results.Ok(await servicio.ObtenerRarezasAsync()));
+                TypedResults.Ok(await servicio.ObtenerRarezasAsync()))
+            .WithSummary("Listado de rarezas")
+            .WithDescription("Catálogo de solo lectura con el rango de precio y el máximo de clases de cada rareza.");
     }
 }
